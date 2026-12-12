@@ -69,3 +69,25 @@
 :root:not([data-public52]).custom-data73 #workspace .metric>span{color:var(--data73)!important}.manual73{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 16px}.manual73 summary{cursor:pointer;font-weight:650;color:var(--primary);padding:5px}.manual73 form{margin-top:12px}.manual73[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}.toggle-row73 .switch73:checked{border-color:var(--accent-text7)!important}#workspace .nav5 summary{padding:10px 12px}.quick-links73{margin-bottom:0!important}
 :root:not([data-public52])[data-theme=dark]:not([data-mode7=black]):not([data-mode7=oled]){--bg:color-mix(in srgb,var(--accent5) 4%,#080b16);--side:color-mix(in srgb,var(--accent5) 7%,#0d1223);--surface:color-mix(in srgb,var(--accent5) 5%,#11182b);--field:color-mix(in srgb,var(--accent5) 4%,#0e1527);--line:color-mix(in srgb,var(--accent5) 15%,#29334c)}
 :root:not([data-public52])[data-theme=light]{--bg:color-mix(in srgb,var(--accent5) 3%,#f5f6f9);--side:color-mix(in srgb,var(--accent5) 4%,#ffffff);--surface:color-mix(in srgb,var(--accent5) 1%,#ffffff);--field:color-mix(in srgb,var(--accent5) 2%,#ffffff)}
+
+/* 7.4 — identidade fixa, movimento leve e transição de autenticação */
+:root[data-public52] .auth-art{background:linear-gradient(145deg,#0c1025,#101329 52%,#082632);isolation:isolate;overflow:hidden}
+:root[data-public52] .auth-art::before{animation:none;background:linear-gradient(90deg,#080b1610,#080b1628);z-index:-1}
+.auth-motion74{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;isolation:isolate}
+.auth-motion74 i{position:absolute;display:block;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at center,#635bff80 0%,#635bff30 35%,transparent 70%);top:-27%;left:-25%;animation:drift74a 12s ease-in-out infinite alternate;will-change:transform}
+.auth-motion74 i:nth-child(2){width:105%;top:38%;left:38%;background:radial-gradient(ellipse at center,#15cce355 0%,#0d8cab28 36%,transparent 70%);animation:drift74b 15s ease-in-out infinite alternate}
+.auth-motion74 i:nth-child(3){width:75%;top:15%;left:25%;background:radial-gradient(ellipse at center,#8b5cf647 0%,#8b5cf61b 35%,transparent 70%);animation:drift74c 17s ease-in-out infinite alternate}
+.auth-motion74 span{position:absolute;inset:0;background-image:radial-gradient(#d4d7ff20 .65px,transparent .8px);background-size:18px 18px;opacity:.2;mask-image:linear-gradient(155deg,#000,transparent 72%)}
+:root[data-public52] .auth-art>div:not(.auth-motion74),:root[data-public52] .auth-art>small{position:relative;z-index:1}
+:root[data-public52] .auth-art>div:not(.auth-motion74){animation:authReveal74 .55s ease-out both}
+:root[data-public52] .auth-art>div:nth-child(3){animation-delay:.08s}
+@keyframes drift74a{from{transform:translate(-3%,-4%) scale(.92)}to{transform:translate(38%,30%) scale(1.17)}}
+@keyframes drift74b{from{transform:translate(10%,8%) scale(1.05)}to{transform:translate(-37%,-30%) scale(.92)}}
+@keyframes drift74c{from{transform:translate(0,10%) scale(.9)}to{transform:translate(-18%,25%) scale(1.18)}}
+@keyframes authReveal74{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#startup:not([hidden]){transition:opacity .25s ease;opacity:1}
+#startup.leaving:not([hidden]){opacity:0;pointer-events:none}
+#startup:not([hidden]) .startup-content{animation:authReveal74 .35s ease-out both}
+#startup .startup-track i{animation-duration:1.15s}
+@media(max-width:760px){.auth-motion74 i{width:120%;top:-70%}.auth-motion74 i:nth-child(2){width:125%;top:10%;left:20%}.auth-motion74 i:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.auth-motion74 i,:root[data-public52] .auth-art>div:not(.auth-motion74),#startup:not([hidden]) .startup-content{animation:none!important;will-change:auto}#startup:not([hidden]){transition:none}}
