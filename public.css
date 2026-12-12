@@ -1,16 +1,16 @@
 /* Public pages are always black and gold, independent of saved account theme. */
-html.public-page52{color-scheme:dark;background:#000}
-.public-page52 body{background:#000;color:#f8f3e8;min-height:100vh}
-.public-page52 body::before{background:radial-gradient(ellipse at 75% 10%,#9c70232b,transparent 55%)}
+html.public-page52{color-scheme:dark;background:#080b16}
+.public-page52 body{background:#080b16;color:#f0f2ff;min-height:100vh}
+.public-page52 body::before{background:radial-gradient(ellipse at 75% 10%,#635bff38,transparent 55%)}
 .public-page52 main{animation:publicEnter52 .42s cubic-bezier(.2,.7,.3,1) both}
-.public-page52 a,.public-page52 .k{color:#efca7a}
+.public-page52 a,.public-page52 .k{color:#b5a7ff}
 .public-page52 a{transition:color .2s,transform .2s; text-underline-offset:4px}
-.public-page52 a:hover{color:#fff0c7}
-.public-page52 a:focus-visible{outline:2px solid #efca7a;outline-offset:5px;border-radius:3px}
-.public-page52 a.cta{background:linear-gradient(110deg,#e2b85f,#f4d58f);color:#191006;border:1px solid #f4d58f}
-.public-page52 a.cta:hover{transform:translateY(-2px);color:#191006}
-.public-page52 article{background:#10100e;border-color:#3c3020}
-.public-page52 .hero p,.public-page52 footer,.public-page52 small{color:#c4b9a7}
+.public-page52 a:hover{color:#e7e3ff}
+.public-page52 a:focus-visible{outline:2px solid #b5a7ff;outline-offset:5px;border-radius:3px}
+.public-page52 a.cta{background:linear-gradient(110deg,#635bff,#7165ed);color:#ffffff;border:1px solid #7165ed}
+.public-page52 a.cta:hover{transform:translateY(-2px);color:#ffffff}
+.public-page52 article{background:#11172a;border-color:#29334f}
+.public-page52 .hero p,.public-page52 footer,.public-page52 small{color:#b8c4de}
 .public-brand52{display:block;max-width:min(100%,260px);height:auto;margin-bottom:20px}
 .public-page52 header .public-brand52{margin:0;width:240px}
 .public-page52 header{flex-wrap:wrap}
