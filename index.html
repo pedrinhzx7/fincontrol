@@ -3,28 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FinControl | Gestão financeira</title>
+<title>FinControl 2.0 | Gestão financeira</title>
+<meta name="color-scheme" content="light dark">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('fincontrol-theme') === 'dark' ? 'dark' : 'light'; } catch(e) { document.documentElement.dataset.theme = 'light'; }</script>
 <link rel="stylesheet" href="./style.css">
 <script src="./script.js" defer></script>
 </head>
 <body>
+<div id="startup" class="startup" role="status" aria-label="Carregando FinControl" hidden>
+  <div class="startup-content"><span class="startup-logo" aria-hidden="true">F</span><strong>FinControl<span>2.0</span></strong><small>Preparando suas finanças</small><div class="startup-track" aria-hidden="true"><i></i></div></div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
 <aside class="sidebar">
   <div class="brand"><span class="brand-icon">F</span><div><strong>FinControl</strong><small>GESTÃO FINANCEIRA</small></div></div>
   <small class="menu-label">MENU PRINCIPAL</small>
   <nav aria-label="Menu principal">
-    <button data-view="dashboard" class="active">▦ &nbsp; Visão geral</button>
+    <button data-view="dashboard" class="active" aria-current="page">▦ &nbsp; Visão geral</button>
     <button data-view="movimentos">↔ &nbsp; Movimentações</button>
     <button data-view="dividas">▤ &nbsp; Minhas dívidas</button>
     <button data-view="metas">◎ &nbsp; Minhas metas</button>
     <button data-view="dados">⚙ &nbsp; Configurações</button>
   </nav>
-  <div class="sidebar-foot"><strong>FinControl 1.0</strong><small>Projeto de portfólio · Demo local</small></div>
+  <div class="sidebar-foot"><strong>FinControl 2.0</strong><small>Projeto de portfólio · Demo local</small></div>
 </aside>
 <main>
-  <header class="topbar"><div><p class="eyebrow">MINHAS FINANÇAS</p><h1 id="page-title">Visão geral</h1></div><div class="profile"><span>P</span><div><strong>Pedro</strong><small>Perfil de demonstração</small></div></div></header>
+  <header class="topbar"><div><p class="eyebrow">MINHAS FINANÇAS</p><h1 id="page-title">Visão geral</h1></div><div class="header-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label">Modo escuro</span></button><div class="profile"><span>P</span><div><strong>Pedro</strong><small>Perfil de demonstração</small></div></div></div></header>
   <div class="monthbar"><label for="mes">Período de análise</label><input id="mes" type="month"><span class="muted">Indicadores e movimentações do mês selecionado</span></div>
   <section id="dashboard" class="page">
-    <div class="hero"><div><p>PLANEJE O SEU FUTURO</p><h2>Seu dinheiro, suas conquistas.</h2><span>Organize o presente e acompanhe seus objetivos.</span></div><button class="btn light" data-go="movimentos">+ Nova movimentação</button></div>
+    <div class="hero"><div class="hero-copy"><p class="welcome-kicker"><span class="welcome-spark" aria-hidden="true">✦</span> BEM-VINDO, PEDRO!</p><h2>Seu dinheiro, suas conquistas.</h2><span>Organize o presente e acompanhe seus objetivos.</span></div><button class="btn light" data-go="movimentos">+ Nova movimentação</button></div>
     <div class="metrics">
       <article class="metric indigo"><span>Saldo disponível no mês</span><strong id="saldo">—</strong><small>Receitas − despesas − reservas</small></article>
       <article class="metric green"><span>Receitas do mês</span><strong id="receitas">—</strong><small>Dinheiro recebido</small></article>
@@ -63,7 +69,7 @@
   <section id="dados" class="page" hidden>
     <article class="panel"><h2>Seus dados</h2><p>Os dados são salvos neste navegador. Não há conta de usuário, servidor ou sincronização entre dispositivos. Exporte uma cópia para evitar perdas.</p><div class="data-actions"><button class="btn primary" id="backup">Exportar backup JSON</button><label class="btn secondary file-btn">Importar backup<input id="importar" type="file" accept=".json,application/json"></label><button class="btn secondary" id="demo">Restaurar demonstração</button><button class="btn danger" id="limpar">Apagar todos os dados</button></div><p class="muted hint">Importar, restaurar ou apagar substitui todos os registros atuais. Um backup pode conter informações financeiras privadas.</p></article>
   </section>
-  <footer>FinControl 1.0 · Projeto educacional · Armazenamento local</footer>
+  <footer>FinControl 2.0 · Projeto educacional · Armazenamento local</footer>
 </main>
 <dialog id="modal"><form id="form-operacao"><div class="panel-heading"><h2 id="modal-titulo">Registrar valor</h2><button type="button" id="fechar" class="close" aria-label="Fechar">×</button></div><p id="modal-desc"></p><label>Valor (R$)<input id="op-valor" type="number" min="0.01" step="0.01" required></label><label>Data<input id="op-data" type="date" required></label><button class="btn primary" type="submit">Confirmar</button></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>

@@ -4,197 +4,26 @@
 @media(max-width:760px){.sidebar{position:static;width:auto;padding:15px}.brand{margin-bottom:14px}.menu-label,.sidebar-foot{display:none}nav{flex-direction:row;overflow-x:auto}nav button{padding:10px}main{margin:0;padding:16px}.profile div{display:none}.hero{align-items:flex-start;flex-direction:column;padding:20px}.metrics{gap:10px}.metric,.panel{padding:15px}.form-grid{grid-template-columns:1fr}.topbar h1{font-size:24px}.chart-values{font-size:9px}}
 @media(max-width:360px){.metrics{grid-template-columns:1fr}}
 
-/* FINCONTROL 1.1 - ANIMAÇÕES */
-
-/* Transição entre páginas */
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.page:not([hidden]) {
-    animation: aparecer 0.45s ease both;
-}
-
-
-/* Degradê animado */
-
-.hero {
-    background: linear-gradient(
-        120deg,
-        #4338ca,
-        #6366f1,
-        #9333ea,
-        #2563eb
-    );
-
-    background-size: 300% 300%;
-    animation: degradê 8s ease infinite;
-}
-
-@keyframes degradê {
-    0%, 100% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
-
-/* Cartões financeiros */
-
-.metric {
-    animation: aparecer 0.5s ease both;
-    transition: transform 0.3s,
-                box-shadow 0.3s;
-}
-
-.metric:nth-child(2) {
-    animation-delay: 0.1s;
-}
-
-.metric:nth-child(3) {
-    animation-delay: 0.2s;
-}
-
-.metric:nth-child(4) {
-    animation-delay: 0.3s;
-}
-
-.metric:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px #4f46e525;
-}
-
-
-/* Efeitos nos painéis */
-
-.panel, .goal-card {
-    transition: transform 0.3s,
-                box-shadow 0.3s;
-}
-
-.panel:hover, .goal-card:hover {
-    box-shadow: 0 10px 30px #18213915;
-}
-
-.goal-card:hover {
-    transform: translateY(-4px);
-}
-
-
-/* Botões animados */
-
-.btn {
-    transition: transform 0.2s,
-                box-shadow 0.2s,
-                filter 0.2s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px #00000015;
-}
-
-.btn:active {
-    transform: scale(0.96);
-}
-
-
-/* Menu lateral */
-
-nav button {
-    transition: background 0.25s,
-                color 0.25s,
-                padding 0.25s;
-}
-
-nav button:hover {
-    padding-left: 18px;
-    color: white;
-}
-
-nav button.active {
-    box-shadow: 0 4px 15px #4f46e540;
-}
-
-
-/* Gráficos animados */
-
-@keyframes crescer {
-    from {
-        transform: scaleY(0);
-    }
-
-    to {
-        transform: scaleY(1);
-    }
-}
-
-.bar {
-    transform-origin: bottom;
-    animation: crescer 0.9s
-        cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-
-/* Barras de progresso */
-
-@keyframes preencher {
-    from {
-        transform: scaleX(0);
-    }
-
-    to {
-        transform: scaleX(1);
-    }
-}
-
-.progress > div {
-    transform-origin: left;
-    animation: preencher 1s ease both;
-}
-
-
-/* Janelas animadas */
-
-dialog[open] {
-    animation: aparecer 0.3s ease both;
-}
-
-
-/* Rolagem personalizada */
-
-::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #6366f1;
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #e2e8f0;
-}
-
-
-/* Acessibilidade */
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
+/* FinControl 2.0 — temas e movimento */
+:root{color-scheme:light;--surface:#fff;--field:#fff;--soft:#eef2ff;--soft-ink:#4338ca;--field-line:#d6dce8;--grid:#eef1f7;--table:#f8fafc;--hover:#fafbff;--track:#e7eaf4;--avatar:#e0e7ff;--avatar-ink:#4338ca;--danger-bg:#fee2e2;--danger-ink:#991b1b;--pill-bg:#e0e7ff;--pill-ink:#3730a3;--done-bg:#dcfce7;--done-ink:#166534;--shadow:#18213910;--action:#4f46e5}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1322;--ink:#e9edf7;--muted:#a7b4ca;--line:#2b374e;--primary:#a5b4fc;--green:#6ee7a2;--red:#fda4af;--purple:#c4b5fd;--side:#101a2d;--surface:#182236;--field:#111b2e;--soft:#293658;--soft-ink:#c7d2fe;--field-line:#40516e;--grid:#29354b;--table:#202d43;--hover:#22304a;--track:#33415d;--avatar:#303b62;--avatar-ink:#c7d2fe;--danger-bg:#482332;--danger-ink:#fecdd3;--pill-bg:#303c65;--pill-ink:#c7d2fe;--done-bg:#174335;--done-ink:#a7f3d0;--shadow:#00000035;--action:#5145dc}
+.metric,.panel,.goal-card,dialog{background:var(--surface);box-shadow:0 4px 18px var(--shadow)}
+input,select{background:var(--field);border-color:var(--field-line)}
+.secondary{background:var(--soft);color:var(--soft-ink)}.danger{background:var(--danger-bg);color:var(--danger-ink)}.primary,nav button.active{background:var(--action);color:#fff}
+.profile>span{background:var(--avatar);color:var(--avatar-ink)}.pill{background:var(--pill-bg);color:var(--pill-ink)}.pill.overdue{background:var(--danger-bg);color:var(--danger-ink)}.pill.done{background:var(--done-bg);color:var(--done-ink)}
+th{background:var(--table)}tbody tr:hover{background:var(--hover)}.progress{background:var(--track)}.bars{background:repeating-linear-gradient(to top,transparent 0,transparent 35px,var(--grid) 36px,var(--grid) 37px)}
+.header-actions{display:flex;align-items:center;gap:16px}.theme-toggle{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650;white-space:nowrap}.theme-toggle svg{width:19px;height:19px}.theme-toggle .theme-sun{display:none}[data-theme="dark"] .theme-toggle .theme-moon{display:none}[data-theme="dark"] .theme-toggle .theme-sun{display:block}
+body,.metric,.panel,.goal-card,input,select,.theme-toggle,dialog{transition:background-color .22s,color .22s,border-color .22s,box-shadow .22s,transform .22s}
+@keyframes fc-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page:not([hidden]){animation:fc-enter .35s ease-out}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#4338ca,#6154e9,#7939b8,#354cbd);background-size:250% 250%;animation:fc-gradient 10s ease-in-out infinite}
+.hero::after{content:"";position:absolute;inset:-110px -60px auto auto;width:300px;height:300px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 34px #ffffff0d,0 0 0 68px #ffffff0a;z-index:-1;pointer-events:none}
+@keyframes fc-gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-copy{animation:fc-enter .65s .25s both}.welcome-kicker{display:flex;align-items:center;gap:7px}.welcome-spark{display:inline-block;font-size:17px;color:#fef3c7;animation:fc-spark 1.2s .25s ease-out both}@keyframes fc-spark{from{transform:rotate(-65deg) scale(.2);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.metric{animation:fc-enter .45s ease-out backwards}.metric:nth-child(2){animation-delay:.07s}.metric:nth-child(3){animation-delay:.14s}.metric:nth-child(4){animation-delay:.21s}.metric strong,.big{font-variant-numeric:tabular-nums}
+@media(hover:hover){.metric:hover,.goal-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px var(--shadow)}.btn:hover,.theme-toggle:hover{transform:translateY(-2px)}nav button:hover{transform:translateX(2px)}}.btn,.theme-toggle,nav button{transition:transform .18s,background-color .22s,color .22s,filter .18s}.btn:active,.theme-toggle:active{transform:scale(.97)}
+.bar{transform-origin:bottom;animation:fc-grow .75s cubic-bezier(.2,.8,.2,1) backwards}.progress>div{transform-origin:left;animation:fc-fill .65s ease-out backwards}dialog[open]{animation:fc-enter .22s ease-out}@keyframes fc-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes fc-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.startup{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;pointer-events:none;transition:opacity .24s ease;opacity:1}.startup.leaving{opacity:0}.startup-content{display:grid;justify-items:center;gap:12px;animation:fc-enter .35s ease-out}.startup-logo{width:78px;height:78px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(135deg,#818cf8,#4f46e5);color:white;font-size:43px;font-weight:800;box-shadow:0 12px 35px #6366f155;animation:fc-logo .65s cubic-bezier(.2,.8,.2,1) both}.startup-content strong{font-size:27px;letter-spacing:-1px}.startup-content strong span{color:var(--primary);font-size:13px;margin-left:6px}.startup-track{width:140px;height:4px;border-radius:4px;background:var(--track);overflow:hidden}.startup-track i{display:block;width:100%;height:100%;background:var(--primary);transform-origin:left;animation:fc-fill .65s linear both}@keyframes fc-logo{from{transform:scale(.55) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:150}#confetti i{position:absolute;top:-15px;left:var(--x);width:8px;height:13px;border-radius:2px;animation:fc-confetti var(--duration) var(--delay) ease-in both}@keyframes fc-confetti{from{transform:translate(0,-10px) rotate(0);opacity:1}to{transform:translate(var(--drift),105vh) rotate(var(--turn));opacity:0}}
+@media(max-width:760px){.header-actions{gap:9px}.theme-toggle{padding:9px}.theme-toggle span{display:none}.theme-toggle svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.startup,#confetti{display:none!important}.metric:hover,.goal-card:hover,.btn:hover,.theme-toggle:hover,nav button:hover{transform:none}}
