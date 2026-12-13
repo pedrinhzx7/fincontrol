@@ -105,3 +105,30 @@
 
 /* Força o valor inicial e impede regras antigas de animar o preenchimento. */
 #startup:not([hidden]) .startup-track i{transform:scaleX(var(--load-progress751,0));animation:none!important}
+
+/* 7.5.2 · evolution: local icons, consolidated admin, private attachments and chart accessibility */
+#workspace [hidden],#receipt-dialog752 [hidden]{display:none!important}
+#workspace .sub-row752{align-items:flex-start;gap:14px;padding:16px 0}
+#workspace .sub-row752 .sub-info73{min-width:0;overflow-wrap:anywhere}
+#workspace .sub-row752 .sub-icon73{width:48px;height:48px;box-shadow:inset 0 0 0 1px #ffffff25}
+#workspace .sub-row752 .actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+#workspace .sub-history752{font-size:12px;margin-top:6px;line-height:1.75;color:var(--muted)}
+#workspace .sub-history752 summary{cursor:pointer;color:var(--primary);font-weight:600}
+#workspace #sub-saving73{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+#workspace #admin51 .line51{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;gap:12px;overflow-wrap:anywhere}
+#workspace #admin51 .line51>div:first-child{min-width:0;flex:1}
+#workspace #admin51 .grid51{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0}
+#workspace #admin51 .tile51{border-radius:12px;min-width:0;padding:16px}
+#workspace #grafico>.empty,#workspace #trend6>.empty{grid-column:1/-1;align-self:center;text-align:center;width:100%;padding:20px}
+#workspace #trend6 button[aria-pressed=true]{outline:2px solid var(--accent-text7);outline-offset:2px;border-radius:6px}
+#workspace #trend6 button:focus-visible,#workspace .fc6-chart-btn:focus-visible{outline:2px solid var(--accent-text7);outline-offset:3px}
+#receipt-dialog752{width:min(600px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surface);color:var(--text)}
+#receipt-dialog752 .receipt-item752{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0}
+#receipt-dialog752 .receipt-item752 strong{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+#receipt-dialog752 input[type=file]{max-width:100%}
+#receipt-dialog752::backdrop{background:#0009;backdrop-filter:blur(4px)}
+#workspace #grafico .bar,#workspace .fc6-bars i{transform-origin:bottom;animation:grow752 .42s cubic-bezier(.2,.75,.25,1) both}
+#workspace .fc6-track i{transform-origin:left;animation:growH752 .4s ease-out both}
+@keyframes grow752{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes growH752{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){#workspace .sub-row752 .actions{width:100%;justify-content:flex-start;margin:0;gap:6px}#workspace .sub-row752 .actions .btn{flex:1 1 100px;min-height:44px}#workspace #admin51 .line51{flex-wrap:wrap}#workspace #admin51 .line51>div{min-width:0}#workspace .panel-heading{flex-wrap:wrap}#receipt-dialog752{padding:14px;max-height:calc(100dvh - 28px)}#receipt-dialog752 .btn{min-height:44px}#workspace .section-tabs73{overflow-x:auto;scrollbar-width:thin}#workspace #sub-form6 input,#workspace #sub-form6 select{min-height:44px}#workspace .quick-pay75{white-space:normal;min-height:44px}}
+@media(prefers-reduced-motion:reduce){#workspace #grafico .bar,#workspace .fc6-bars i,#workspace .fc6-track i{animation:none!important}}:root.reduce7 #workspace :is(#grafico .bar,.fc6-bars i,.fc6-track i){animation:none!important}
