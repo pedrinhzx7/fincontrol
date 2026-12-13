@@ -87,7 +87,13 @@
 @keyframes authReveal74{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #startup:not([hidden]){transition:opacity .25s ease;opacity:1}
 #startup.leaving:not([hidden]){opacity:0;pointer-events:none}
-#startup:not([hidden]) .startup-content{animation:authReveal74 .35s ease-out both}
-#startup .startup-track i{animation-duration:1.15s}
+#startup:not([hidden]) .startup-content{animation:none}
+/* 7.4.1: left-to-right activity indicator, never loops or implies a numeric network percentage. */
+#startup .startup-track i{width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#635bff,#a99aff,#22d3ee);animation:none}
+#startup:not([hidden]) .startup-track i{animation:fill741 1.6s linear both}
+#startup.complete741:not([hidden]) .startup-track i{animation:finish741 .24s ease-out both}
+@keyframes fill741{0%,8%{transform:scaleX(0)}100%{transform:scaleX(.85)}}
+@keyframes finish741{from{transform:scaleX(.85)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#startup:not([hidden]) .startup-track i{transform:scaleX(.4)}#startup.complete741:not([hidden]) .startup-track i{transform:scaleX(1)}}
 @media(max-width:760px){.auth-motion74 i{width:120%;top:-70%}.auth-motion74 i:nth-child(2){width:125%;top:10%;left:20%}.auth-motion74 i:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){.auth-motion74 i,:root[data-public52] .auth-art>div:not(.auth-motion74),#startup:not([hidden]) .startup-content{animation:none!important;will-change:auto}#startup:not([hidden]){transition:none}}

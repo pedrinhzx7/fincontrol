@@ -13,11 +13,11 @@
 <script>try { document.documentElement.dataset.theme = localStorage.getItem('fincontrol-theme') === 'light' ? 'light' : 'dark'; } catch(e) { document.documentElement.dataset.theme = 'dark'; }</script>
 <link href="./style.css?v=7.0" rel="stylesheet"/>
 <link href="./premium6.css?v=7.0" rel="stylesheet"/>
-<link href="./aurora7.css?v=7.4" rel="stylesheet"/>
+<link href="./aurora7.css?v=7.4.1" rel="stylesheet"/>
 <script defer="" src="./xlsx6.js?v=7.0"></script>
 <script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script defer="" src="./config.js"></script>
-<script defer="" src="./script.js?v=7.4"></script>
+<script defer="" src="./script.js?v=7.4.1"></script>
 <script defer="" src="./public-ui.js?v=7.0"></script>
 </head>
 <body>
@@ -108,5 +108,5 @@
 <dialog id="payment4"><form id="payment-form4"><div class="panel-heading"><h2>Confirmar pagamento</h2><button class="close" data-close="payment4" type="button">×</button></div><p id="payment-desc4"></p><label>Data efetiva do pagamento<input id="payment-date4" required="" type="date"/></label><button class="btn primary">Registrar despesa</button></form></dialog>
 <dialog id="mfa-dialog4"><form id="mfa-form4"><h2 id="mfa-title4">Verificação em duas etapas</h2><p id="mfa-desc4"></p><img alt="QR code do autenticador" hidden="" id="mfa-qr4"/><p hidden="" id="mfa-secret4"></p><label hidden="" id="mfa-factor-wrap4">Dispositivo<select id="mfa-factor4"></select></label><label>Código de 6 dígitos<input autocomplete="one-time-code" id="mfa-code4" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required=""/></label><p id="mfa-msg4" role="status"></p><div class="actions"><button class="btn primary">Verificar</button><button class="btn secondary" id="mfa-cancel4" type="button">Cancelar</button></div></form></dialog>
 <div hidden="" id="print4"></div><div aria-live="polite" id="toast" role="status"></div>
-<dialog id="release-dialog73"><div class="panel-heading"><h2>Bem-vindo ao INFINITY</h2><button aria-label="Fechar" class="btn secondary" data-close="release-dialog73" type="button">×</button></div><p>Conheça as novidades da versão 7.4.</p><ul><li>Fundo animado na tela de entrada</li><li>Carregamento com animação visível</li><li>Transição suave para sua conta</li></ul><button class="btn primary" id="release-open73" type="button">Ver novidades</button></dialog></body>
+<dialog id="release-dialog73"><div class="panel-heading"><h2>Bem-vindo ao INFINITY</h2><button aria-label="Fechar" class="btn secondary" data-close="release-dialog73" type="button">×</button></div><p>Conheça as novidades da versão 7.4.1.</p><ul><li>Barra de carregamento começa vazia</li><li>Preenchimento contínuo até a conta estar pronta</li><li>Fundo animado e transição suave preservados</li></ul><button class="btn primary" id="release-open73" type="button">Ver novidades</button></dialog></body>
 </html>
