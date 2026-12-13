@@ -164,7 +164,7 @@
 #workspace #theme-options5[hidden]{display:none!important}
 .privacy4 #workspace #profile-photo{filter:none!important;opacity:1!important;visibility:visible!important}
 #workspace .catalog82{min-width:0;display:grid;gap:8px;align-content:start;color:var(--ink)}
-#workspace .catalog82>label{font-size:13px;font-weight:600}
+#workspace .catalog82>#catalog-label82{font-size:13px;font-weight:600}
 #workspace #catalog82{position:relative;min-width:0}
 #workspace #catalog82>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:46px;gap:8px;border:1px solid var(--field-line,var(--line));background:var(--field);border-radius:9px;padding:8px 12px;color:var(--ink)}
 #catalog82 summary::-webkit-details-marker{display:none}
@@ -178,3 +178,15 @@
 @media(max-width:760px){#workspace .catalog-pop82{position:static;box-shadow:none;margin-top:6px}#catalog-options82{max-height:250px}#workspace .catalog82{grid-column:1/-1}:root[data-public52] .auth-side{gap:12px;padding:20px 14px}}
 @media(prefers-reduced-motion:reduce){#workspace .sidebar:before{animation:none!important}}
 :root.reduce7 #workspace .sidebar:before{animation:none!important}
+
+/* 8.0 RC3 - light-theme readability; public login and card artwork unchanged. */
+:root:not([data-public52])[data-theme=light]{--muted:#475569;--ink:#172033;--field-line:#8793a7}
+:root:not([data-public52])[data-theme=light] #workspace .aurora-symbol7{color:var(--accent-text7,#4338ca)}
+:root:not([data-public52])[data-theme=light] #workspace .sidebar .brand strong{color:var(--ink)}
+:root:not([data-public52])[data-theme=light] #workspace .sidebar .brand small{color:var(--muted)}
+:root:not([data-public52])[data-theme=light] #workspace :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){color:var(--ink)}
+:root:not([data-public52])[data-theme=light] #workspace :is(input,textarea)::placeholder{color:#596579;opacity:1}
+:root:not([data-public52])[data-theme=light] #workspace .btn.secondary{color:var(--accent-text7,#4338ca)}
+:root:not([data-public52])[data-theme=light] #workspace :is(.hero,.credit4) .btn.secondary{color:#fff}
+:root:not([data-public52])[data-theme=light] #workspace .sidebar nav button.active{color:var(--on-accent7)}
+:root:not([data-public52])[data-theme=light] #workspace .metric small{color:var(--muted)}
